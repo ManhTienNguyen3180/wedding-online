@@ -15,8 +15,8 @@ window.WEDDING = {
   eventTitle: "Bữa tiệc chung vui",   // ví dụ: Lễ thành hôn, Lễ vu quy
   eventWhen: "Được tổ chức vào lúc",
   venueLabel: "Tại", // hiện thành "TẠI TƯ GIA NHÀ GÁI"
-  venueName: "Tư gia nhà trai",
-  venueAddress: "Hội trường chợ tứ nghi, An Khánh, Hải Phòng",
+  venueName: "Hội trường chợ tứ nghi",
+  venueAddress: "An Khánh, Hải Phòng",
   mapUrl: "https://maps.app.goo.gl/viAFyzMQJy92kt6U8",
 
   // Trang đầu "Save our date" (phong bì + dấu sáp). Chữ cái trên dấu sáp lấy từ tên cô dâu chú rể.
