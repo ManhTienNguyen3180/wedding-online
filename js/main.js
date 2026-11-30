@@ -115,15 +115,40 @@
   } else rvs.forEach(function (e) { e.classList.add('in'); });
 
   /* ---------- music ---------- */
-  var audio = $('#bgm'), mBtn = $('#musicBtn');
+  var audio = $('#bgm'), mBtn = $('#musicBtn'), userPaused = false, unlockArmed = false;
   function syncMusic() { var on = !audio.paused; $('#musicMute').hidden = on; $('#musicWaves').style.display = on ? '' : 'none'; }
+  function armAudioUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    var evs = ['pointerdown', 'touchend', 'click', 'keydown'];
+    function unlock(e) {
+      if (e && (e.target === mBtn || mBtn.contains(e.target))) return;
+      if (userPaused) { cleanup(); return; }
+      audio.play().then(cleanup).catch(function () {});
+    }
+    function cleanup() {
+      unlockArmed = false;
+      evs.forEach(function (ev) { window.removeEventListener(ev, unlock, true); });
+    }
+    evs.forEach(function (ev) { window.addEventListener(ev, unlock, { capture: true, passive: true }); });
+  }
+  function tryPlayMusic() {
+    if (!C.music || userPaused) return;
+    armAudioUnlock();
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
   if (C.music) {
-    audio.preload = 'metadata';
+    audio.preload = 'auto';
     ['loadedmetadata', 'canplay', 'play'].forEach(function (ev) { audio.addEventListener(ev, function () { mBtn.hidden = false; syncMusic(); }); });
     audio.addEventListener('error', function () { mBtn.hidden = true; });
     audio.addEventListener('pause', syncMusic);
     audio.src = C.music;
-    mBtn.addEventListener('click', function () { audio.paused ? audio.play().catch(function () {}) : audio.pause(); });
+    tryPlayMusic();
+    mBtn.addEventListener('click', function () {
+      if (audio.paused) { userPaused = false; audio.play().catch(function () {}); }
+      else { userPaused = true; audio.pause(); }
+    });
   }
 
   /* ---------- open invitation ---------- */
@@ -134,14 +159,21 @@
     if (opened) return; opened = true;
     curtain.classList.add('open'); document.body.classList.remove('locked');
     gated.forEach(function (s) { s.inert = false; });
-    if (C.music) audio.play().catch(function () {});
+    tryPlayMusic();
     setTimeout(function () { curtain.hidden = true; }, 1700);
   }
   $('#openBtn').addEventListener('click', openInvite);
   var ty = null;
-  window.addEventListener('wheel', function (e) { if (e.deltaY > 8) openInvite(); }, { passive: true });
+  window.addEventListener('wheel', function (e) {
+    if (e.deltaY > 8) { openInvite(); if (opened && audio.paused) tryPlayMusic(); }
+  }, { passive: true });
   window.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener('touchmove', function (e) { if (ty !== null && ty - e.touches[0].clientY > 36) openInvite(); }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (ty !== null && ty - e.touches[0].clientY > 36) openInvite();
+  }, { passive: true });
+  window.addEventListener('touchend', function () {
+    if (opened && audio.paused) tryPlayMusic();
+  }, { passive: true });
 
   /* ---------- RSVP ---------- */
   var fAttend = $('#fAttend'), fGuests = $('#fGuests');
