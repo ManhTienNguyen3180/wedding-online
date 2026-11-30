@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd2bd"/><stop offset="1" stop-color="#b9a47c"/></linearGradient></defs>
+<rect width="800" height="1200" fill="url(#g)"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="8" transform="translate(400.0 568.0)">
+<path d="M0 96.0 C-160.0 -16.0 -96.0 -128.0 0 -48.0 C96.0 -128.0 160.0 -16.0 0 96.0Z"/></g>
+<text x="400.0" y="808.0" text-anchor="middle" font-family="Georgia,serif" font-size="44" letter-spacing="13" fill="#ffffff" fill-opacity=".85">ẢNH MẪU · GB2</text>
+</svg>

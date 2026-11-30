@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd2bd"/><stop offset="1" stop-color="#b9a47c"/></linearGradient></defs>
+<rect width="900" height="1200" fill="url(#g)"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="10" transform="translate(450.0 564.0)">
+<path d="M0 108.0 C-180.0 -18.0 -108.0 -144.0 0 -54.0 C108.0 -144.0 180.0 -18.0 0 108.0Z"/></g>
+<text x="450.0" y="834.0" text-anchor="middle" font-family="Georgia,serif" font-size="50" letter-spacing="15" fill="#ffffff" fill-opacity=".85">ẢNH MẪU · COUNTDOWN BG</text>
+</svg>
