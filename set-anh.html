@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tải &amp; Set ảnh cho thiệp cưới</title>
+<style>
+  :root{--c:#5f7449;--c2:#4a5d38;--bg:#f7f4f8;--card:#fff;--line:#cfd8c3;--muted:#6f8058;--ok:#2f6b3c;--warn:#9a5b13}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#3f4d30;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:20;background:rgba(247,244,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e3e9d8}
+  .bar{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand h1{font-size:19px;margin:0;color:var(--c)}
+  .brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  main{max-width:1120px;margin:0 auto;padding:22px 18px 80px}
+
+  button,.btn-link{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;border:0;background:var(--c);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:filter .15s,transform .08s}
+  button:hover,.btn-link:hover{filter:brightness(.94)}
+  button:active,.btn-link:active{transform:scale(.98)}
+  button.ghost,.btn-link.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}
+  button.danger{background:#fff;color:#9c3b3b;border:1px solid #dfc0c0}
+  button.sm{padding:6px 11px;font-size:12.5px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+
+  .status-line{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:#eef3e6;color:#475a35;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .status-line strong{color:var(--c2)}
+
+  /* Kho ảnh tải lên */
+  .dropzone{border:2px dashed #b9c7a7;border-radius:16px;background:#fff;padding:22px 18px;text-align:center;transition:border-color .15s,background .15s;margin-bottom:24px}
+  .dropzone.over{border-color:var(--c);background:#f1f5ea}
+  .dropzone h2{margin:0 0 6px;font-size:16px;color:var(--c)}
+  .dropzone p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:16px;text-align:left}
+  .tray-item{position:relative;border:2px solid #e3e9d8;border-radius:12px;overflow:hidden;background:#fafbf8;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .tray-item:hover{border-color:#9eb385}
+  .tray-item.active{border-color:var(--c);box-shadow:0 0 0 3px rgba(95,116,73,.25)}
+  .tray-item img{display:block;width:100%;height:96px;object-fit:cover;background:#eee}
+  .tray-meta{padding:5px 7px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tray-del{position:absolute;top:4px;right:4px;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:1;justify-content:center}
+  .tray-hint{margin-top:10px;font-size:13px;color:var(--c2);font-weight:600}
+
+  /* Các nhóm vị trí ảnh */
+  section.grp{margin-bottom:28px}
+  .grp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px;border-bottom:1px solid #e3e9d8;padding-bottom:6px}
+  .grp-head h2{margin:0;font-size:17px;color:var(--c)}
+  .grp-head span{font-size:13px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .slot{background:var(--card);border:1px solid #e0e7d5;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s}
+  .slot.pick-ready{cursor:pointer;border-color:#9eb385}
+  .slot.pick-ready:hover{box-shadow:0 4px 14px rgba(95,116,73,.15);border-color:var(--c)}
+  .slot.drag-over{border:2px dashed var(--c);background:#f3f7ed}
+  .slot-img{position:relative;aspect-ratio:4/3;background:#eef2e8;overflow:hidden}
+  .slot-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .slot-img.contain img{object-fit:contain;padding:10px;background:#fff}
+  .badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--muted);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .badge.custom{background:var(--c);color:#fff}
+  .slot-body{padding:11px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .slot-title{font-weight:700;font-size:14px;color:#334026}
+  .slot-desc{font-size:12.5px;color:var(--muted);margin-top:-4px}
+  .slot-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+
+  /* Toast */
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2f3b23;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+  #toast.show{opacity:1}
+
+  /* Modal xem trước thiệp */
+  .pv-modal[hidden]{display:none}
+  .pv-modal{position:fixed;inset:0;z-index:50;background:rgba(25,32,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+  .pv-box{width:100%;max-width:440px;height:90vh;max-height:820px;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .pv-bar{padding:10px 14px;background:#f4f7ef;border-bottom:1px solid #e0e7d5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pv-bar strong{font-size:14px;color:var(--c)}
+  .pv-box iframe{flex:1;width:100%;border:0;background:#fff}
+
+  @media (max-width:600px){
+    .bar{padding:10px 14px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <h1>Tải &amp; Set ảnh cho thiệp cưới</h1>
+      <p>Up ảnh từ máy, gán vào từng vị trí trên thiệp và xem trực tiếp ngay.</p>
+    </div>
+    <div class="actions">
+      <button id="previewBtn" type="button">Xem trong thiệp</button>
+      <a class="btn-link ghost" href="index.html" target="_blank" rel="noopener">Mở thiệp (tab mới)</a>
+      <button id="exportBtn" class="ghost" type="button">Xuất config.js</button>
+      <button id="resetAllBtn" class="danger" type="button">Khôi phục mặc định</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="status-line">
+    <span id="summaryText">Đang tải cấu hình ảnh...</span>
+    <span>Mẹo: Có thể kéo thả ảnh từ máy hoặc từ kho ảnh bên dưới vào thẳng từng ô.</span>
+  </div>
+
+  <div class="dropzone" id="dropzone">
+    <h2>Kho ảnh tải lên (Up nhiều ảnh cùng lúc)</h2>
+    <p>Chọn nhiều ảnh cưới từ máy tính/điện thoại. Ảnh sẽ được tự động tối ưu kích thước (~1600px) cho thiệp tải nhanh.</p>
+    <input id="trayInput" type="file" accept="image/*" multiple hidden>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button id="pickTrayBtn" type="button">Chọn ảnh từ máy</button>
+      <button id="clearTrayBtn" class="ghost sm" type="button" hidden>Xóa kho ảnh</button>
+    </div>
+    <div id="trayHint" class="tray-hint" hidden>Đang chọn ảnh — hãy bấm vào một ô vị trí bên dưới để gán ảnh này! (hoặc bấm lại ảnh để bỏ chọn)</div>
+    <div class="tray" id="tray"></div>
+  </div>
+
+  <div id="sections"></div>
+</main>
+
+<div class="pv-modal" id="pvModal" hidden>
+  <div class="pv-box" role="dialog" aria-modal="true" aria-label="Xem trước thiệp cưới">
+    <div class="pv-bar">
+      <strong>Xem trực tiếp trong thiệp</strong>
+      <div style="display:flex;gap:6px">
+        <a class="btn-link ghost sm" href="index.html" target="_blank" rel="noopener">Tab mới</a>
+        <button id="pvClose" class="sm" type="button">Đóng</button>
+      </div>
+    </div>
+    <iframe id="pvFrame" title="Thiệp cưới"></iframe>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/photo-store.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.WEDDING;
+  var Store = window.WeddingPhotoStore;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  var GROUPS = [
+    {
+      title: 'Trang bìa & Phong bì',
+      desc: 'Ảnh xuất hiện ngay khi mở thiệp và trong phong bì Save our date',
+      items: [
+        { key: 'cover', label: 'Ảnh bìa chính', desc: 'Khung dọc (khuyên dùng tỉ lệ 3:4)' },
+        { key: 'saveB', label: 'Ảnh phong bì trái', desc: 'Hiện cạnh dấu sáp khi mở thiệp' },
+        { key: 'saveA', label: 'Ảnh phong bì phải', desc: 'Hiện cạnh dấu sáp khi mở thiệp' }
+      ]
+    },
+    {
+      title: 'Câu chuyện (Our Story)',
+      desc: 'Ảnh chân dung Chú rể và Cô dâu',
+      items: [
+        { key: 'groom', label: 'Ảnh Chú rể', desc: 'Phần giới thiệu Chú rể' },
+        { key: 'bride', label: 'Ảnh Cô dâu', desc: 'Phần giới thiệu Cô dâu' }
+      ]
+    },
+    {
+      title: 'Album 1 (Gallery A — 3 ảnh)',
+      desc: 'Bộ 3 ảnh nổi bật ở giữa thiệp',
+      items: [
+        { key: 'galleryA.0', label: 'Album 1 — Ảnh 1', desc: 'Vị trí 1 trong Gallery A' },
+        { key: 'galleryA.1', label: 'Album 1 — Ảnh 2', desc: 'Vị trí 2 trong Gallery A' },
+        { key: 'galleryA.2', label: 'Album 1 — Ảnh 3', desc: 'Vị trí 3 trong Gallery A' }
+      ]
+    },
+    {
+      title: 'Album 2 (Forever / Gallery B — 8 ảnh)',
+      desc: 'Bộ ảnh ghép nghệ thuật phần Forever',
+      items: Array.from({ length: 8 }, function (_, i) {
+        return { key: 'galleryB.' + i, label: 'Album 2 — Ảnh ' + (i + 1), desc: 'Ô số ' + (i + 1) + ' trong Gallery B' };
+      })
+    },
+    {
+      title: 'Cảm ơn & Mừng cưới',
+      desc: 'Ảnh cuối trang và mã QR chuyển khoản',
+      items: [
+        { key: 'thanks', label: 'Ảnh Thank you', desc: 'Ảnh nền phần lời cảm ơn cuối thiệp' },
+        { key: 'qr', label: 'Mã QR Mừng cưới', desc: 'Hiện trong hộp thoại Mừng cưới', contain: true, maxDim: 800, keepPng: true }
+      ]
+    }
+  ];
+
+  var DEFAULT_CONFIG = JSON.parse(JSON.stringify(C));
+  var customMap = {};
+  var trayItems = [];
+  var selectedTrayId = null;
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function getDefaultSrc(key) {
+    if (key === 'qr') return DEFAULT_CONFIG.gift && DEFAULT_CONFIG.gift.qr || '';
+    var m = /^(galleryA|galleryB)\.(\d+)$/.exec(key);
+    if (m) return (DEFAULT_CONFIG.images[m[1]] || [])[+m[2]] || '';
+    return DEFAULT_CONFIG.images[key] || '';
+  }
+
+  function getCurrentSrc(key) {
+    return customMap[key] || getDefaultSrc(key);
+  }
+
+  /* Nén và thu nhỏ ảnh bằng Canvas để lưu nhẹ, tải thiệp nhanh */
+  function processImageFile(file, opts) {
+    opts = opts || {};
+    var maxDim = opts.maxDim || 1600;
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('Không đọc được file ' + file.name)); };
+      reader.onload = function (e) {
+        var raw = e.target.result;
+        if (file.type === 'image/svg+xml') {
+          resolve(raw);
+          return;
+        }
+        var img = new Image();
+        img.onerror = function () { reject(new Error('File không phải ảnh hợp lệ: ' + file.name)); };
+        img.onload = function () {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxDim / Math.max(w, h));
+          var tw = Math.max(1, Math.round(w * scale));
+          var th = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = tw;
+          canvas.height = th;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, tw, th);
+          var mime = (opts.keepPng && file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+          var out = mime === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.84);
+          resolve(out);
+        };
+        img.src = raw;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function formatSizeFromDataUrl(dataUrl) {
+    var bytes = Math.round((dataUrl.length * 3) / 4);
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function assignPhotoToSlot(key, dataUrl, label) {
+    return Store.set(key, dataUrl).then(function () {
+      customMap[key] = dataUrl;
+      renderSections();
+      updateSummary();
+      toast('Đã set ảnh cho "' + label + '" ✓');
+    });
+  }
+
+  function removeSlotPhoto(key, label) {
+    return Store.remove(key).then(function () {
+      delete customMap[key];
+      renderSections();
+      updateSummary();
+      toast('Đã đưa "' + label + '" về mặc định');
+    });
+  }
+
+  function updateSummary() {
+    var total = GROUPS.reduce(function (acc, g) { return acc + g.items.length; }, 0);
+    var changed = Object.keys(customMap).length;
+    $('#summaryText').innerHTML = 'Đã tuỳ chỉnh <strong>' + changed + '/' + total + '</strong> vị trí ảnh trên thiệp.';
+  }
+
+  function renderTray() {
+    var tray = $('#tray');
+    tray.textContent = '';
+    $('#clearTrayBtn').hidden = trayItems.length === 0;
+    $('#trayHint').hidden = !selectedTrayId;
+
+    trayItems.forEach(function (item) {
+      var card = document.createElement('div');
+      card.className = 'tray-item' + (selectedTrayId === item.id ? ' active' : '');
+      card.draggable = true;
+      card.title = 'Bấm để chọn rồi bấm vào vị trí trên thiệp, hoặc kéo thả vào vị trí';
+
+      var im = document.createElement('img');
+      im.src = item.dataUrl;
+      im.alt = item.name;
+      card.appendChild(im);
+
+      var meta = document.createElement('div');
+      meta.className = 'tray-meta';
+      meta.textContent = item.name + ' (' + item.sizeText + ')';
+      card.appendChild(meta);
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'tray-del';
+      del.textContent = '×';
+      del.title = 'Xóa khỏi kho ảnh';
+      del.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        Store.removeTrayItem(item.id).then(function () {
+          trayItems = trayItems.filter(function (x) { return x.id !== item.id; });
+          if (selectedTrayId === item.id) selectedTrayId = null;
+          renderTray();
+          renderSections();
+        });
+      });
+      card.appendChild(del);
+
+      card.addEventListener('click', function () {
+        selectedTrayId = (selectedTrayId === item.id) ? null : item.id;
+        renderTray();
+        renderSections();
+      });
+
+      card.addEventListener('dragstart', function (ev) {
+        ev.dataTransfer.setData('text/tray-id', item.id);
+      });
+
+      tray.appendChild(card);
+    });
+  }
+
+  function renderSections() {
+    var root = $('#sections');
+    root.textContent = '';
+    var activeItem = selectedTrayId ? trayItems.find(function (x) { return x.id === selectedTrayId; }) : null;
+
+    GROUPS.forEach(function (grp) {
+      var sec = document.createElement('section');
+      sec.className = 'grp';
+
+      var head = document.createElement('div');
+      head.className = 'grp-head';
+      var h2 = document.createElement('h2');
+      h2.textContent = grp.title;
+      var sp = document.createElement('span');
+      sp.textContent = grp.desc;
+      head.appendChild(h2);
+      head.appendChild(sp);
+      sec.appendChild(head);
+
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+
+      grp.items.forEach(function (it) {
+        var isCustom = !!customMap[it.key];
+        var card = document.createElement('div');
+        card.className = 'slot' + (activeItem ? ' pick-ready' : '');
+
+        var imgBox = document.createElement('div');
+        imgBox.className = 'slot-img' + (it.contain ? ' contain' : '');
+        var im = document.createElement('img');
+        im.src = getCurrentSrc(it.key);
+        im.alt = it.label;
+        im.loading = 'lazy';
+        imgBox.appendChild(im);
+
+        var badge = document.createElement('span');
+        badge.className = 'badge' + (isCustom ? ' custom' : '');
+        badge.textContent = isCustom ? 'Đã thay' : 'Mặc định';
+        imgBox.appendChild(badge);
+        card.appendChild(imgBox);
+
+        var body = document.createElement('div');
+        body.className = 'slot-body';
+        var title = document.createElement('div');
+        title.className = 'slot-title';
+        title.textContent = it.label;
+        var desc = document.createElement('div');
+        desc.className = 'slot-desc';
+        desc.textContent = it.desc;
+        body.appendChild(title);
+        body.appendChild(desc);
+
+        var btns = document.createElement('div');
+        btns.className = 'slot-btns';
+
+        var fileIn = document.createElement('input');
+        fileIn.type = 'file';
+        fileIn.accept = 'image/*';
+        fileIn.hidden = true;
+        fileIn.addEventListener('change', function () {
+          var f = fileIn.files && fileIn.files[0];
+          if (!f) return;
+          processImageFile(f, { maxDim: it.maxDim, keepPng: it.keepPng }).then(function (dataUrl) {
+            return assignPhotoToSlot(it.key, dataUrl, it.label);
+          }).catch(function (err) { toast(err.message || 'Lỗi xử lý ảnh'); });
+          fileIn.value = '';
+        });
+
+        var pickBtn = document.createElement('button');
+        pickBtn.type = 'button';
+        pickBtn.className = 'sm';
+        pickBtn.textContent = 'Chọn ảnh';
+        pickBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          fileIn.click();
+        });
+        btns.appendChild(pickBtn);
+        btns.appendChild(fileIn);
+
+        if (activeItem) {
+          var setBtn = document.createElement('button');
+          setBtn.type = 'button';
+          setBtn.className = 'sm ghost';
+          setBtn.textContent = 'Gán vào đây';
+          setBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            assignPhotoToSlot(it.key, activeItem.dataUrl, it.label);
+          });
+          btns.appendChild(setBtn);
+        }
+
+        if (isCustom) {
+          var rstBtn = document.createElement('button');
+          rstBtn.type = 'button';
+          rstBtn.className = 'sm danger';
+          rstBtn.textContent = 'Mặc định';
+          rstBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            removeSlotPhoto(it.key, it.label);
+          });
+          btns.appendChild(rstBtn);
+        }
+
+        body.appendChild(btns);
+        card.appendChild(body);
+
+        // Click thẳng vào card khi đang chọn ảnh trong kho
+        card.addEventListener('click', function () {
+          if (!activeItem) return;
+          assignPhotoToSlot(it.key, activeItem.dataUrl, it.label);
+        });
+
+        // Kéo thả từ kho ảnh hoặc từ máy tính vào thẳng slot
+        card.addEventListener('dragover', function (ev) {
+          ev.preventDefault();
+          card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', function () {
+          card.classList.remove('drag-over');
+        });
+        card.addEventListener('drop', function (ev) {
+          ev.preventDefault();
+          card.classList.remove('drag-over');
+          var trayId = ev.dataTransfer.getData('text/tray-id');
+          if (trayId) {
+            var found = trayItems.find(function (x) { return x.id === trayId; });
+            if (found) assignPhotoToSlot(it.key, found.dataUrl, it.label);
+            return;
+          }
+          var files = ev.dataTransfer.files;
+          if (files && files[0] && files[0].type.indexOf('image/') === 0) {
+            processImageFile(files[0], { maxDim: it.maxDim, keepPng: it.keepPng }).then(function (dataUrl) {
+              return assignPhotoToSlot(it.key, dataUrl, it.label);
+            }).catch(function (err) { toast(err.message || 'Lỗi xử lý ảnh'); });
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      sec.appendChild(grid);
+      root.appendChild(sec);
+    });
+  }
+
+  function addFilesToTray(fileList) {
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return f.type && f.type.indexOf('image/') === 0;
+    });
+    if (!files.length) {
+      toast('Vui lòng chọn file ảnh hợp lệ');
+      return;
+    }
+    toast('Đang xử lý ' + files.length + ' ảnh...');
+    Promise.all(files.map(function (f, idx) {
+      return processImageFile(f).then(function (dataUrl) {
+        var item = {
+          id: 'img_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 7),
+          name: f.name,
+          dataUrl: dataUrl,
+          sizeText: formatSizeFromDataUrl(dataUrl),
+          createdAt: Date.now()
+        };
+        return Store.addTrayItem(item).then(function () { return item; });
+      });
+    })).then(function (added) {
+      trayItems = trayItems.concat(added);
+      if (added.length === 1) selectedTrayId = added[0].id;
+      renderTray();
+      renderSections();
+      toast('Đã thêm ' + added.length + ' ảnh vào kho ✓');
+    }).catch(function (err) {
+      toast(err.message || 'Không thể tải ảnh');
+    });
+  }
+
+  /* Dropzone events */
+  var dz = $('#dropzone');
+  var trayIn = $('#trayInput');
+  $('#pickTrayBtn').addEventListener('click', function () { trayIn.click(); });
+  trayIn.addEventListener('change', function () {
+    if (trayIn.files && trayIn.files.length) addFilesToTray(trayIn.files);
+    trayIn.value = '';
+  });
+  dz.addEventListener('dragover', function (ev) { ev.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', function () { dz.classList.remove('over'); });
+  dz.addEventListener('drop', function (ev) {
+    ev.preventDefault();
+    dz.classList.remove('over');
+    if (ev.dataTransfer.files && ev.dataTransfer.files.length) {
+      addFilesToTray(ev.dataTransfer.files);
+    }
+  });
+  $('#clearTrayBtn').addEventListener('click', function () {
+    if (!confirm('Xóa toàn bộ ảnh trong kho tải lên? (Ảnh đã gán vào thiệp vẫn giữ nguyên)')) return;
+    Store.clearTray().then(function () {
+      trayItems = [];
+      selectedTrayId = null;
+      renderTray();
+      renderSections();
+      toast('Đã xóa kho ảnh');
+    });
+  });
+
+  /* Xem trực tiếp trong thiệp (iframe modal) */
+  var pvModal = $('#pvModal');
+  var pvFrame = $('#pvFrame');
+  $('#previewBtn').addEventListener('click', function () {
+    pvFrame.src = 'index.html?t=' + Date.now();
+    pvModal.hidden = false;
+  });
+  $('#pvClose').addEventListener('click', function () {
+    pvModal.hidden = true;
+    pvFrame.src = 'about:blank';
+  });
+  pvModal.addEventListener('click', function (ev) {
+    if (ev.target === pvModal) {
+      pvModal.hidden = true;
+      pvFrame.src = 'about:blank';
+    }
+  });
+
+  /* Xuất file config.js để cập nhật vào code */
+  $('#exportBtn').addEventListener('click', function () {
+    var out = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    Object.keys(customMap).forEach(function (key) {
+      var val = customMap[key];
+      if (!val) return;
+      if (key === 'qr') {
+        if (out.gift) out.gift.qr = val;
+        return;
+      }
+      var m = /^(galleryA|galleryB)\.(\d+)$/.exec(key);
+      if (m) {
+        out.images[m[1]][+m[2]] = val;
+        return;
+      }
+      out.images[key] = val;
+    });
+    var content = '/* =====================================================================\n'
+      + ' * NỘI DUNG THIỆP CƯỚI — được xuất từ trang set-anh.html\n'
+      + ' * Thay thế file js/config.js bằng file này để dùng vĩnh viễn trên mọi thiết bị.\n'
+      + ' * ===================================================================== */\n'
+      + 'window.WEDDING = ' + JSON.stringify(out, null, 2) + ';\n';
+
+    var blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'config.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('Đã tải xuống file config.js mới ✓');
+  });
+
+  /* Khôi phục mặc định */
+  $('#resetAllBtn').addEventListener('click', function () {
+    if (!Object.keys(customMap).length) {
+      toast('Hiện đang dùng toàn bộ ảnh mặc định');
+      return;
+    }
+    if (!confirm('Đưa toàn bộ ảnh trên thiệp về mặc định ban đầu?')) return;
+    Store.clearAll().then(function () {
+      customMap = {};
+      renderSections();
+      updateSummary();
+      toast('Đã khôi phục toàn bộ ảnh mặc định');
+    });
+  });
+
+  /* Khởi tạo */
+  Promise.all([Store.getAll(), Store.getTray()]).then(function (res) {
+    customMap = res[0] || {};
+    trayItems = res[1] || [];
+    renderTray();
+    renderSections();
+    updateSummary();
+  });
+})();
+</script>
+</body>
+</html>

@@ -282,4 +282,28 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
     else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
   });
+
+  /* ---------- ảnh tuỳ chỉnh từ set-anh.html (IndexedDB) ---------- */
+  function refreshImages() {
+    $$('[data-img]').forEach(function (img) {
+      var v = C.images[img.getAttribute('data-img')];
+      if (v && img.src !== v) img.src = v;
+    });
+    $$('[data-gal]').forEach(function (img) {
+      var v = C.images.galleryA[+img.getAttribute('data-gal')];
+      if (v && img.src !== v) img.src = v;
+    });
+    var gbImgs = $$('#forever .gb img');
+    C.images.galleryB.slice(0, gbImgs.length).forEach(function (src, i) {
+      if (src && gbImgs[i] && gbImgs[i].src !== src) gbImgs[i].src = src;
+    });
+    if (C.gift && C.gift.qr && $('#giftQr').src !== C.gift.qr) {
+      $('#giftQr').src = C.gift.qr;
+    }
+  }
+  if (window.WeddingPhotoStore) {
+    window.WeddingPhotoStore.applyToConfig(C).then(function (changed) {
+      if (changed) refreshImages();
+    }).catch(function () {});
+  }
 })();
