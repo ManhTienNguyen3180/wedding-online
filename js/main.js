@@ -83,10 +83,21 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitText);
   window.addEventListener('resize', fitText);
 
+  /* ---------- timeline ngang (chỉ chữ, đặt dưới Tức ngày) ---------- */
+  var tlList = $('#tlList');
+  if (tlList && Array.isArray(C.timeline)) {
+    C.timeline.forEach(function (it) {
+      var item = el('div', 'tl-h-item');
+      item.appendChild(el('b', 'tl-h-time', it.time));
+      item.appendChild(el('span', 'tl-h-text', it.text));
+      tlList.appendChild(item);
+    });
+  }
+
   /* ---------- galleries ---------- */
   $$('[data-gal]').forEach(function (img) { var v = C.images.galleryA[+img.getAttribute('data-gal')]; if (v) img.src = v; });
-  var GB = [[126.6, 18.5, 383, 239.6], [371.2, 18.5, 237, 396], [371.2, 259.5, 142, 197.4], [571.8, 259.5, 142, 195.5],
-            [773.2, 18.5, 189, 289], [773.2, 212.5, 189, 289], [1066.2, 18.5, 190, 289], [1066.2, 212.5, 189, 289]];
+  var GB = [[0, 18.5, 383, 239.6], [244.6, 18.5, 237, 396], [244.6, 259.5, 142, 197.4], [445.2, 259.5, 142, 195.5],
+            [646.6, 18.5, 189, 289], [646.6, 212.5, 189, 289], [939.6, 18.5, 190, 289], [939.6, 212.5, 189, 289]];
   var secB = $('#forever');
   C.images.galleryB.slice(0, GB.length).forEach(function (src, i) {
     var d = el('div', 'gb rv'), g = GB[i];
@@ -282,4 +293,24 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
     else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
   });
+
+  /* ---------- ảnh tuỳ chỉnh từ set-anh.html (IndexedDB) ---------- */
+  function refreshImages() {
+    $$('[data-img]').forEach(function (img) {
+      var v = C.images[img.getAttribute('data-img')];
+      if (v && img.src !== v) img.src = v;
+    });
+    var gbImgs = $$('#forever .gb img');
+    C.images.galleryB.slice(0, gbImgs.length).forEach(function (src, i) {
+      if (src && gbImgs[i] && gbImgs[i].src !== src) gbImgs[i].src = src;
+    });
+    if (C.gift && C.gift.qr && $('#giftQr').src !== C.gift.qr) {
+      $('#giftQr').src = C.gift.qr;
+    }
+  }
+  if (window.WeddingPhotoStore) {
+    window.WeddingPhotoStore.applyToConfig(C).then(function (changed) {
+      if (changed) refreshImages();
+    }).catch(function () {});
+  }
 })();

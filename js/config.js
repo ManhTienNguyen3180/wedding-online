@@ -44,10 +44,9 @@ window.WEDDING = {
 
   // icon: popper | rings | toast | cloche
   timeline: [
-    { icon: "popper", time: "08:00", text: "Đón khách cho Lễ Vow tại sảnh tiệc trung tâm" },
-    { icon: "rings",  time: "09:00", text: "Lễ Vow" },
-    { icon: "toast",  time: "11:00", text: "Tiệc rượu và chụp hình kỷ niệm" },
-    { icon: "cloche", time: "12:00", text: "Ăn tiệc" }
+    { icon: "popper", time: "08:00", text: "Đón khách" },
+    { icon: "rings",  time: "09:30", text: "Lễ cưới" },
+    { icon: "cloche", time: "10:00", text: "Đãi tiệc" }
   ],
 
 
