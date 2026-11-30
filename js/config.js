@@ -52,8 +52,8 @@ window.WEDDING = {
 
 
   quote: {
-    title: "Forever stars with YOU",
-    text: "Tình yêu không chỉ là cái nắm tay, nụ hôn hay lời hứa, mà còn là sự đồng điệu, tin tưởng, đồng hành và cam kết"
+    title: "",
+    text: ""
   },
 
   thanks: {
