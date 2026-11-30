@@ -5,8 +5,8 @@
  * dùng trang tao-link.html để tạo link hàng loạt, hoặc ghép tay: index.html?khach=Anh%20Minh
  * ===================================================================== */
 window.WEDDING = {
-  groom: { name: "Thành Đạt", title: "Chú rể", child: "" }, // child: hiện hai bên dấu & giữa hai tên ("" cả hai = chỉ hiện dấu &)
-  bride: { name: "Thanh Huyền", title: "Cô dâu", child: "" },
+  groom: { name: "Thành Đạt", title: "Chú rể", child: "Trưởng Nam" }, // child: hiện hai bên chữ 囍 giữa hai tên ("" cả hai = chỉ hiện dấu &)
+  bride: { name: "Thanh Huyền", title: "Cô dâu", child: "Út Nữ" },
 
   // Ngày giờ tiệc (giờ Việt Nam). Định dạng: YYYY-MM-DD và HH:mm
   date: "2026-12-20",
