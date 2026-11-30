@@ -5,20 +5,19 @@
  * dùng trang tao-link.html để tạo link hàng loạt, hoặc ghép tay: index.html?khach=Anh%20Minh
  * ===================================================================== */
 window.WEDDING = {
-  groom: { name: "Thành Đạt", title: "Chú rể" },
-  bride: { name: "Thanh Huyền", title: "Cô dâu" },
+  groom: { name: "Thành Đạt", title: "Chú rể", child: "" }, // child: hiện hai bên dấu & giữa hai tên ("" cả hai = chỉ hiện dấu &)
+  bride: { name: "Thanh Huyền", title: "Cô dâu", child: "" },
 
   // Ngày giờ tiệc (giờ Việt Nam). Định dạng: YYYY-MM-DD và HH:mm
   date: "2026-12-20",
-  time: "11:00",
+  time: "09:30",
   lunarText: "", // để trống = tự tính âm lịch từ ngày cưới (khuyến nghị). Điền tay nếu muốn ghi đè.
-  familyHeading: "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi", // để "" nếu muốn bỏ
   eventTitle: "Bữa tiệc chung vui",   // ví dụ: Lễ thành hôn, Lễ vu quy
   eventWhen: "Được tổ chức vào lúc",
   venueLabel: "Tại", // hiện thành "TẠI TƯ GIA NHÀ GÁI"
-  venueName: "Tư gia nhà gái",
-  venueAddress: "Số nhà 12, ngõ 34, đường Nguyễn Huệ, phường Trung Tâm, Thành phố Mẫu",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Ho+Chi+Minh+City",
+  venueName: "Tư gia nhà trai",
+  venueAddress: "Hội trường chợ tứ nghi, An Khánh, Hải Phòng",
+  mapUrl: "https://maps.app.goo.gl/viAFyzMQJy92kt6U8",
 
   // Trang đầu "Save our date" (phong bì + dấu sáp). Chữ cái trên dấu sáp lấy từ tên cô dâu chú rể.
   cover: {
@@ -34,8 +33,8 @@ window.WEDDING = {
   },
 
   families: {
-    bride: { label: "Nhà gái", father: "Ông Nguyễn Văn A", mother: "Bà Trần Thị B" },
-    groom: { label: "Nhà trai", father: "Ông Lê Văn C", mother: "Bà Phạm Thị D" }
+    bride: { label: "Nhà gái", father: "Ông Nguyễn Công Hoan", mother: "Bà Phạm Thị Duyên" },
+    groom: { label: "Nhà trai", father: "Ông Nguyễn Văn Thạch", mother: "Bà Đỗ Thị Hường" }
   },
 
   story: {

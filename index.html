@@ -147,11 +147,11 @@
     <img class="e fl f156" src="assets/flowers/orchid-buds-b.webp" alt="">
     <img class="e fl f157" src="assets/flowers/orchid-buds-a.webp" alt="">
     <img class="e fl f158" src="assets/flowers/orchid-buds-a.webp" alt="">
-    <h2 class="e rv fa-head" data-t="familyHeading"></h2>
     <div class="e rv fa-col fa-l"><b data-t="groomFamLabel"></b><span data-t="groomFather"></span><span data-t="groomMother"></span></div>
     <div class="e rv fa-col fa-r"><b data-t="brideFamLabel"></b><span data-t="brideFather"></span><span data-t="brideMother"></span></div>
     <span class="e rv fm fm1 fit" data-t="groomUpper"></span>
     <span class="e rv fm fm-amp" aria-hidden="true">&amp;</span>
+    <div class="e rv fm-mid" id="fmMid"><span class="mid-l" data-t="groomChild"></span><span class="mid-amp" aria-hidden="true">&amp;</span><span class="mid-r" data-t="brideChild"></span></div>
     <span class="e rv fm fm2 fit" data-t="brideUpper"></span>
     <p class="e rv ev-title fit" data-t="eventTitle"></p>
     <p class="e rv ev-when fit" id="evWhen"></p>
@@ -160,53 +160,6 @@
     <p class="e rv ev-venue fit" id="evVenue"></p>
     <p class="e rv ev-addr" data-t="venueAddress"></p>
     <a class="e rv ev-btn" id="mapLink" href="#" target="_blank" rel="noopener">Xem chỉ đường</a>
-  </section>
-
-  <!-- ============ 3. STORY ============ -->
-  <section class="s s3" id="story">
-    <img class="e fl f301" src="assets/flowers/hydrangea.webp" alt="">
-    <figure class="e rv st-ph st-ph1"><img data-img="groom" alt="" loading="lazy" width="640" height="754"></figure>
-    <figure class="e rv st-ph st-ph2"><img data-img="bride" alt="" loading="lazy" width="640" height="754"></figure>
-    <div class="e rv st-seal" aria-hidden="true">
-      <svg viewBox="0 0 100 120">
-        <defs>
-          <filter id="emboss2" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation=".8" result="b"/>
-            <feSpecularLighting in="b" surfaceScale="2" specularConstant=".55" specularExponent="16" lighting-color="#e9f3dd" result="s">
-              <fePointLight x="-30" y="-40" z="60"/>
-            </feSpecularLighting>
-            <feComposite in="s" in2="SourceAlpha" operator="in" result="sp"/>
-            <feOffset in="SourceAlpha" dx=".7" dy=".9" result="o"/>
-            <feFlood flood-color="#1f3a22" flood-opacity=".5"/><feComposite in2="o" operator="in" result="sh"/>
-            <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sp"/></feMerge>
-          </filter>
-        </defs>
-        <image href="assets/art/seal-green.png" x="0" y="0" width="100" height="120" preserveAspectRatio="none"/>
-        <text id="sealTxt2" x="50" y="68" font-family="Monsieur La Doulaise, cursive" font-size="27" text-anchor="middle" fill="#a9c796" filter="url(#emboss2)">Đ&amp;H</text>
-      </svg>
-    </div>
-    <img class="e fl f302" src="assets/flowers/orchid-buds-b.webp" alt="">
-    <img class="e fl f303" src="assets/flowers/hydrangea-orchid.webp" alt="">
-    <p class="e rv st-lbl st-lbl-g"><span class="st-role" data-t="groomTitle"></span><span class="st-name" data-t="groomUpper"></span></p>
-    <p class="e rv st-lbl st-lbl-b"><span class="st-role" data-t="brideTitle"></span><span class="st-name" data-t="brideUpper"></span></p>
-    <h2 class="e rv st-title fit" data-t="storyTitle"></h2>
-    <p class="e rv st-text" data-t="storyText"></p>
-  </section>
-
-  <!-- ============ 4. TIMELINE + DRESSCODE ============ -->
-  <section class="s s-cal" id="calendar">
-    <h2 class="rv cal-title" id="calTitle"></h2>
-    <div class="rv cal-wk" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
-    <div class="rv cal-grid" id="calGrid" role="grid"></div>
-  </section>
-
-  <section class="s s4" id="timeline">
-    <img class="e fl f201" src="assets/flowers/orchid.webp" alt="">
-    <img class="e fl f199" src="assets/flowers/calla-hydrangea.webp" alt="">
-    <img class="e fl f200" src="assets/flowers/orchid-buds-a.webp" alt="">
-    <h2 class="e rv tl-title">Timeline</h2>
-    <i class="e tl-line"></i>
-    <div id="tlList"></div>
   </section>
 
   <!-- ============ 5. GALLERY A + COUNTDOWN ============ -->
@@ -294,7 +247,6 @@
 
 <audio id="bgm" loop preload="none"></audio>
 <script src="js/config.js"></script>
-<script src="js/photo-store.js"></script>
 <script src="js/lunar.js"></script>
 <script src="js/main.js"></script>
 </body>

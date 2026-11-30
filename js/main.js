@@ -35,7 +35,7 @@
   var DOW = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY'];
   var T = {
     groomUpper: C.groom.name.toUpperCase(), brideUpper: C.bride.name.toUpperCase(),
-    groomName: C.groom.name, brideName: C.bride.name, groomTitle: C.groom.title, brideTitle: C.bride.title,
+    groomName: C.groom.name, brideName: C.bride.name, groomChild: C.groom.child || '', brideChild: C.bride.child || '', groomTitle: C.groom.title, brideTitle: C.bride.title,
     dd: pad(dp[2]), mm: pad(dp[1]), yy: String(dp[0]).slice(-2),
     coverTitle: (C.cover && C.cover.title) || 'Save our date', coverHint: (C.cover && C.cover.hint) || '',
     inviteHeading: C.invite.heading.toUpperCase() + ':', inviteLine: C.invite.line,
@@ -43,7 +43,7 @@
     groomFamLabel: C.families.groom.label, groomFather: C.families.groom.father, groomMother: C.families.groom.mother,
     venueLabel: C.venueLabel, venueName: C.venueName, venueAddress: C.venueAddress,
     lunarText: '(' + (C.lunarText || lunarAuto()) + ')',
-    eventTitle: C.eventTitle || '', familyHeading: C.familyHeading || '',
+    eventTitle: C.eventTitle || '',
     storyTitle: C.story.title, storyText: C.story.text,
     quoteText: C.quote.text, rsvpIntro: C.rsvp.intro,
     thanksTitle: C.thanks.title, thanksText: C.thanks.text
@@ -60,7 +60,10 @@
   $('#cvDate').textContent = pad(dp[2]) + '.' + pad(dp[1]) + '.' + dp[0];
   function initial(n) { var w = String(n).trim().split(/\s+/); return (w[w.length - 1].charAt(0) || '').toUpperCase(); }
   $('#sealTxt').textContent = initial(C.groom.name) + '&' + initial(C.bride.name);
-  $('#sealTxt2').textContent = initial(C.groom.name) + '&' + initial(C.bride.name);
+  (function () {   // có "Trưởng Nam / Út Nữ" thì hiện hàng 囍 ở giữa hai tên, không có thì giữ dấu &
+    var has = !!((C.groom.child || '').trim() || (C.bride.child || '').trim());
+    $('#fmMid').hidden = !has; $('#family .fm-amp').hidden = has;
+  })();
   $('#evWhen').textContent = (C.eventWhen || 'Được tổ chức vào lúc') + ' ' + C.time + ', ' + DOW[new Date(dp[0], dp[1] - 1, dp[2]).getDay()];
   $('#evM').textContent = 'Tháng ' + dp[1];
   $('#evD').textContent = String(dp[2]);
@@ -79,41 +82,6 @@
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitText);
   window.addEventListener('resize', fitText);
-
-  /* ---------- lịch tháng cưới (ngày âm tự tính) ---------- */
-  (function () {
-    var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    $('#calTitle').textContent = MON[dp[1] - 1];
-    var grid = $('#calGrid'), lead = (new Date(dp[0], dp[1] - 1, 1).getDay() + 6) % 7, days = new Date(dp[0], dp[1], 0).getDate();
-    var i, cell;
-    for (i = 0; i < lead; i++) { cell = el('span', 'cal-d'); cell.setAttribute('aria-hidden', 'true'); grid.appendChild(cell); }
-    for (i = 1; i <= days; i++) {
-      cell = el('span', 'cal-d'); cell.setAttribute('role', 'gridcell');
-      var l = window.Lunar ? window.Lunar.convert(i, dp[1], dp[0], 7) : null;
-      if (i === dp[2]) {
-        cell.classList.add('on'); cell.setAttribute('aria-label', 'Ngày cưới ' + i + '/' + dp[1] + '/' + dp[0]);
-        var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 60 56'); sv.setAttribute('aria-hidden', 'true');
-        var us = document.createElementNS('http://www.w3.org/2000/svg', 'use'); us.setAttribute('href', '#calHeart'); sv.appendChild(us); cell.appendChild(sv);
-      }
-      cell.appendChild(el('span', 'n', String(i)));
-      if (l) cell.appendChild(el('span', 'l', l.day === 1 ? l.day + '/' + l.month : String(l.day)));
-      grid.appendChild(cell);
-    }
-  })();
-
-  /* ---------- timeline (toạ độ theo mẫu) ---------- */
-  var ICONS = { popper: 'assets/icons/confetti.svg', rings: 'assets/icons/ring.svg', toast: 'assets/icons/cheers.svg', cloche: 'assets/icons/bell.svg' };
-  var TL = [[153.3, 33, 154.3, 73, 188.3], [241.3, 35, 241.3, 73, 275.3], [334.3, 34.5, 334.3, 73, 361.3], [430.3, 41.75, 430.3, 68, 457.3]];
-  var sec4 = $('#timeline');
-  C.timeline.forEach(function (it, i) {
-    var p = TL[i] || [TL[3][0] + 96 * (i - 3), 41.75, TL[3][2] + 96 * (i - 3), 68, TL[3][4] + 96 * (i - 3)];
-    var ic = place(el('div', 'e rv tl-ic'), p[2], p[1], p[3], p[3]);
-    var im = el('img'); im.alt = ''; im.src = ICONS[it.icon] || it.icon; ic.appendChild(im);
-    var dot = place(el('i', 'e tl-dot'), p[4], 132.5 + 0.5);
-    var tx = place(el('div', 'e rv tl-tx'), p[0], 155.5);
-    tx.appendChild(el('b', '', it.time)); tx.appendChild(el('span', '', it.text));
-    sec4.appendChild(ic); sec4.appendChild(dot); sec4.appendChild(tx);
-  });
 
   /* ---------- galleries ---------- */
   $$('[data-gal]').forEach(function (img) { var v = C.images.galleryA[+img.getAttribute('data-gal')]; if (v) img.src = v; });
@@ -282,28 +250,4 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
     else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
   });
-
-  /* ---------- ảnh tuỳ chỉnh từ set-anh.html (IndexedDB) ---------- */
-  function refreshImages() {
-    $$('[data-img]').forEach(function (img) {
-      var v = C.images[img.getAttribute('data-img')];
-      if (v && img.src !== v) img.src = v;
-    });
-    $$('[data-gal]').forEach(function (img) {
-      var v = C.images.galleryA[+img.getAttribute('data-gal')];
-      if (v && img.src !== v) img.src = v;
-    });
-    var gbImgs = $$('#forever .gb img');
-    C.images.galleryB.slice(0, gbImgs.length).forEach(function (src, i) {
-      if (src && gbImgs[i] && gbImgs[i].src !== src) gbImgs[i].src = src;
-    });
-    if (C.gift && C.gift.qr && $('#giftQr').src !== C.gift.qr) {
-      $('#giftQr').src = C.gift.qr;
-    }
-  }
-  if (window.WeddingPhotoStore) {
-    window.WeddingPhotoStore.applyToConfig(C).then(function (changed) {
-      if (changed) refreshImages();
-    }).catch(function () {});
-  }
 })();
