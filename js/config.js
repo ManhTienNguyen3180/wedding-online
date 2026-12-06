@@ -39,8 +39,8 @@ window.WEDDING = {
 
   story: {
     title: "Our story",
-    // Xuống đoạn bằng \n\n
-    text: "Chúng mình đã từng là hai đường thẳng song song, từng đi qua những vùng trời khác nhau, từng ôm lấy những miền ký ức rất riêng, không một giao điểm. Cho đến khi định mệnh gõ cửa…\n\nHai năm, từ xa lạ thành quen và thành yêu, chúng mình đã không ngừng học cách thấu hiểu, yêu thương và đồng hành.\n\nNgày hôm nay, chúng mình quyết định viết tiếp tình yêu ấy bằng một lời hẹn ước trọn đời."
+    // Xuống đoạn bằng \n\n, xuống dòng trong đoạn bằng \n
+    text: "Bạn có tin vào định mệnh ko?\n\nChúng mình đã từng là hai đường thẳng song song, từng đi qua những vùng trời khác nhau, từng ôm lấy những miền ký ức rất riêng, không một giao điểm.\nCho đến khi định mệnh gõ cửa…\n\nHai năm, từ xa lạ thành quen và thành yêu, chúng mình đã không ngừng học cách thấu hiểu, yêu thương và đồng hành.\n\nNgày hôm nay, chúng mình quyết định viết tiếp tình yêu ấy bằng một lời hẹn ước trọn đời."
   },
 
   // icon: popper | rings | toast | cloche
