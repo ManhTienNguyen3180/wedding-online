@@ -108,10 +108,10 @@ window.WEDDING = {
 
   rsvp: {
     intro: "Hãy xác nhận sự có mặt của quý khách để chúng tôi chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!",
-    // Dán URL Web App của Google Apps Script (xem apps-script/README.md). Để trống = chế độ DEMO.
-    endpoint: "",
+    // Dán URL SheetDB (dạng https://sheetdb.io/api/v1/xxxx, xem SHEETDB.md) hoặc URL Web App Apps Script. Để trống = chế độ DEMO.
+    endpoint: "https://sheetdb.io/api/v1/sfvfyktmytoso",
     // Lưu ý: phần tử thứ 2 luôn được hiểu là "không tham dự" — đừng đổi thứ tự.
-    attendOptions: ["Tôi chắc chắn sẽ đến", "Xin lỗi tôi bận rồi"],
+    attendOptions: ["Tôi chắc chắn sẽ đến", "Tiếc rằng không thể góp mặt, xin chung vui online cùng bạn."],
     guestOptions: ["1 mình", "1 người", "2 người", "3 người"]
   },
 

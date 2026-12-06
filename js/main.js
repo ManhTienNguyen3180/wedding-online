@@ -297,6 +297,16 @@
       console.info('[RSVP demo] chưa cấu hình rsvp.endpoint — dữ liệu KHÔNG gửi lên Google Sheet', p);
       return new Promise(function (r) { setTimeout(r, 500); });
     }
+    // SheetDB (https://sheetdb.io): ghi một dòng vào Google Sheet. Tên cột (hàng 1 của Sheet) phải đúng như bên dưới.
+    if (/^https:\/\/sheetdb\.io\/api\/v1\//.test(C.rsvp.endpoint)) {
+      var safe = function (v, n) { var s = String(v == null ? '' : v).trim().slice(0, n); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };   // chặn "formula injection"
+      var now = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }).replace(',', '');   // dd/mm/yyyy hh:mm:ss
+      return fetch(C.rsvp.endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: [{ thoi_gian: now, ten: safe(p.name, 80), tham_du: safe(p.attend, 60), so_nguoi: safe(p.guests, 60), loi_chuc: safe(p.wish, 600) }] })
+      }).then(function (r) { if (!r.ok) throw new Error('sheetdb ' + r.status); });
+    }
     return fetch(C.rsvp.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
   }
 

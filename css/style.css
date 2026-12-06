@@ -293,12 +293,12 @@ html.f-modis .ov{font-family:'LW-modis',var(--swash);font-size:calc(var(--u)*41.
 .rs-form{z-index:3}
 .dd{position:relative;margin-bottom:calc(var(--u)*10)}
 .rs-form .dd select.dd-native{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0;padding:0;border:0}
-.dd-btn{width:100%;height:calc(var(--u)*36);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding:0 calc(var(--u)*16);
+.dd-btn{width:100%;min-height:calc(var(--u)*36);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*8);padding:calc(var(--u)*5) calc(var(--u)*16);
   font:calc(var(--u)*12)/1.6 var(--lora);color:var(--c);text-align:left;cursor:pointer;background:rgba(255,255,255,.5);
   border:1px solid var(--c);border-radius:calc(var(--u)*22);transition:background .2s,box-shadow .2s,border-color .2s}
 .dd-btn:hover{background:rgba(255,255,255,.8)}
 .dd-btn:focus-visible,.dd.open .dd-btn{outline:none;background:#fff;box-shadow:0 0 0 2px rgba(95,116,73,.25)}
-.dd-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-label{white-space:normal;line-height:1.35}
 .dd-label.ph{opacity:.85}
 .dd-arrow{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*7);border-right:1.6px solid var(--c);border-bottom:1.6px solid var(--c);transform:rotate(45deg) translateY(-2px);transition:transform .25s}
 .dd.open .dd-arrow{transform:rotate(-135deg) translate(-1px,-1px)}
