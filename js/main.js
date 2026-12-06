@@ -49,6 +49,8 @@
     thanksTitle: C.thanks.title, thanksText: C.thanks.text
   };
   $$('[data-t]').forEach(function (e) { var v = T[e.getAttribute('data-t')]; if (v != null) e.textContent = v; });
+  /* story: tách đoạn bằng dòng trống để chỉnh được khoảng cách giữa các đoạn */
+  (function () { var st = $('.st-text'); if (!st || !C.story.text) return; st.textContent = ''; String(C.story.text).split(/\n\s*\n/).forEach(function (t) { st.appendChild(el('span', 'st-p', t.trim())); }); })();
   $$('[data-img]').forEach(function (img) { var v = C.images[img.getAttribute('data-img')]; if (v) img.src = v; });
   document.title = C.groom.name + ' & ' + C.bride.name + ' Wedding';
 
