@@ -81,7 +81,7 @@ body.locked .invite{opacity:0}
 .cv-date{position:absolute;left:0;bottom:calc(var(--u)*30);width:100%;text-align:center;font:400 calc(var(--u)*25)/1 var(--thin);letter-spacing:.04em;color:var(--g);white-space:nowrap}
 .cv-fl{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(70,80,60,.16))}
 .cv-f1{left:calc(var(--u)*-10);top:calc(var(--u)*468);width:calc(var(--u)*124)}
-.cv-f2{left:calc(var(--u)*318);top:calc(var(--u)*240);width:calc(var(--u)*106)}
+.cv-f2{left:calc(var(--u)*326);top:calc(var(--u)*278);width:calc(var(--u)*106)}
 .cv-f3{left:calc(var(--u)*12);top:calc(var(--u)*258);width:calc(var(--u)*52)}
 .cv-f4{left:calc(var(--u)*286);top:calc(var(--u)*636);width:calc(var(--u)*50);transform:rotate(-12deg)}
 .seal{pointer-events:auto;position:absolute;left:calc(var(--u)*182);top:calc(var(--u)*446);width:calc(var(--u)*58);height:calc(var(--u)*58);border:0;background:none;cursor:pointer;
