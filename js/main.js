@@ -60,11 +60,6 @@
   $('#cvDate').textContent = pad(dp[2]) + '.' + pad(dp[1]) + '.' + dp[0];
   function initial(n) { var w = String(n).trim().split(/\s+/); return (w[w.length - 1].charAt(0) || '').toUpperCase(); }
   $('#sealTxt').textContent = initial(C.groom.name) + '&' + initial(C.bride.name);
-  (function () {   // monogram: chữ cái đầu của tên chú rể / cô dâu
-    var a = document.getElementById('mgA'), b = document.getElementById('mgB');
-    if (a) a.textContent = initial(C.groom.name);
-    if (b) b.textContent = initial(C.bride.name);
-  })();
   (function () {   // có "Trưởng Nam / Út Nữ" thì hiện hàng 囍 ở giữa hai tên, không có thì giữ dấu &
     var has = !!((C.groom.child || '').trim() || (C.bride.child || '').trim());
     $('#fmMid').hidden = !has; $('#family .fm-amp').hidden = has;
