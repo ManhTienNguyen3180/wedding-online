@@ -60,6 +60,11 @@
   $('#cvDate').textContent = pad(dp[2]) + '.' + pad(dp[1]) + '.' + dp[0];
   function initial(n) { var w = String(n).trim().split(/\s+/); return (w[w.length - 1].charAt(0) || '').toUpperCase(); }
   $('#sealTxt').textContent = initial(C.groom.name) + '&' + initial(C.bride.name);
+  (function () {   // monogram: chữ cái đầu của tên chú rể / cô dâu
+    var a = document.getElementById('mgA'), b = document.getElementById('mgB');
+    if (a) a.textContent = initial(C.groom.name);
+    if (b) b.textContent = initial(C.bride.name);
+  })();
   (function () {   // có "Trưởng Nam / Út Nữ" thì hiện hàng 囍 ở giữa hai tên, không có thì giữ dấu &
     var has = !!((C.groom.child || '').trim() || (C.bride.child || '').trim());
     $('#fmMid').hidden = !has; $('#family .fm-amp').hidden = has;
@@ -78,6 +83,13 @@
       var rg = document.createRange(); rg.selectNodeContents(e);
       var tw = rg.getBoundingClientRect().width, bw = e.clientWidth;
       if (tw > bw && bw > 0) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * bw / tw * 0.98) + 'px';
+    });
+    // các ô cùng nhóm (data-fg) dùng chung một cỡ chữ: lấy cỡ nhỏ nhất
+    var fg = {};
+    $$('[data-fg]').forEach(function (e) { var k = e.getAttribute('data-fg'); (fg[k] = fg[k] || []).push(e); });
+    Object.keys(fg).forEach(function (k) {
+      var min = Math.min.apply(null, fg[k].map(function (e) { return parseFloat(getComputedStyle(e).fontSize); }));
+      fg[k].forEach(function (e) { e.style.fontSize = min + 'px'; });
     });
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fitText);
