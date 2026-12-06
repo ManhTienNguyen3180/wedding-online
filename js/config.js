@@ -78,7 +78,9 @@ window.WEDDING = {
           "assets/photos/w-gb5.jpg",
           "assets/photos/w-gb6.jpg",
           "assets/photos/w-gb7.jpg",
-          "assets/photos/w-gb8.jpg"
+          "assets/photos/w-gb8.jpg",
+          "assets/photos/w-gb9.jpg",
+          "assets/photos/w-gb10.jpg"
       ],
       "thanks": "assets/photos/w-thanks.jpg",
       "saveA": "assets/photos/w-save-r.jpg",

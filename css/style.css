@@ -203,7 +203,7 @@ body.locked .invite{opacity:0}
 .cd-c span{display:block;font:400 calc(var(--u)*15)/1.4 var(--lora);margin-top:calc(var(--u)*14)}
 
 /* ============ 6. FOREVER + GALLERY B ============ */
-.s6{height:calc(var(--u)*1238);color:var(--c);background:var(--paper) url(../assets/paper.jpg) 0 0/calc(var(--u)*640) repeat}
+.s6{height:calc(var(--u)*1622);color:var(--c);background:var(--paper) url(../assets/paper.jpg) 0 0/calc(var(--u)*640) repeat}
 .fv-title{top:calc(var(--u)*6);left:calc(var(--u)*18.5);width:calc(var(--u)*383);font:500 calc(var(--u)*33)/1.5 var(--cg);text-transform:uppercase;white-space:nowrap;color:var(--c)}
 #fvW{display:inline-block;margin:0 .22em;font:400 .94em/1 var(--scr);text-transform:none;vertical-align:baseline}
 #fvB{margin:0}
