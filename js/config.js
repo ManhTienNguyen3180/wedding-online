@@ -2,7 +2,7 @@
  * NỘI DUNG THIỆP CƯỚI — chỉ cần sửa file này, không phải đụng vào code.
  * Hiện đang là DỮ LIỆU MẪU. Thay ảnh bằng cách đổi đường dẫn bên dưới.
  * Mỗi khách một link riêng (hiện tên khách dưới "Trân trọng kính mời" và tự điền vào form):
- * dùng trang tao-link.html để tạo link hàng loạt, hoặc ghép tay: index.html?khach=Anh%20Minh
+ * ghép link: index.html?khach=Anh%20Minh (tên khách có dấu cách thì viết %20)
  * ===================================================================== */
 window.WEDDING = {
   groom: { name: "Thành Đạt", title: "Chú rể", child: "Trưởng Nam" }, // child: hiện hai bên chữ 囍 giữa hai tên ("" cả hai = chỉ hiện dấu &)

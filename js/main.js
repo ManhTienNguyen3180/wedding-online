@@ -316,7 +316,7 @@
   $('#giftNote').textContent = G.note;
   function showAcc(i) {
     curAcc = i; var a = accs[i];
-    $('#giftQr').src = (i === 0 && G.accounts && G.qr) ? G.qr : a.qr;   // G.qr: ảnh QR gán từ set-anh.html
+    $('#giftQr').src = a.qr;
     $('#giftRole').textContent = a.role || ''; $('#giftName').textContent = a.accountName;
     $('#giftBank').textContent = a.bank; $('#giftNum').textContent = a.accountNumber;
     $$('.g-tab', tabsEl).forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
@@ -341,22 +341,4 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
     else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
   });
-
-  /* ---------- ảnh tuỳ chỉnh từ set-anh.html (IndexedDB) ---------- */
-  function refreshImages() {
-    $$('[data-img]').forEach(function (img) {
-      var v = C.images[img.getAttribute('data-img')];
-      if (v && img.src !== v) img.src = v;
-    });
-    var gbImgs = $$('#forever .gb img');
-    C.images.galleryB.slice(0, gbImgs.length).forEach(function (src, i) {
-      if (src && gbImgs[i] && gbImgs[i].src !== src) gbImgs[i].src = src;
-    });
-    if (C.gift && C.gift.qr) showAcc(curAcc);
-  }
-  if (window.WeddingPhotoStore) {
-    window.WeddingPhotoStore.applyToConfig(C).then(function (changed) {
-      if (changed) refreshImages();
-    }).catch(function () {});
-  }
 })();
