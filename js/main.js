@@ -54,7 +54,7 @@
 
   // tên khách mời cá nhân hoá: ...index.html?khach=Anh%20Minh
   var guest = new URLSearchParams(location.search).get('khach');
-  guest = guest ? guest.trim().slice(0, 60) : '';
+  guest = guest ? guest.replace(/_/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) : '';   // "Anh_Tuấn", "Anh+Tuấn", "Anh%20Tuấn" đều ra "Anh Tuấn"
   $('#guest').textContent = guest || C.invite.guestDefault || '';
 
   $('#cvDate').textContent = pad(dp[2]) + '.' + pad(dp[1]) + '.' + dp[0];
