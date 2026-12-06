@@ -62,27 +62,27 @@ window.WEDDING = {
 
   // Ảnh: nên resize ~1600px chiều rộng, tối đa ~300KB/ảnh. galleryA dùng 3 ảnh, galleryB 8 ảnh.
   images: {
-      "cover": "assets/photos/cover.jpg",
-      "groom": "assets/photos/story-groom.jpg",
-      "bride": "assets/photos/story-bride.jpg",
+      "cover": "assets/photos/w-cover.jpg",
+      "groom": "assets/photos/w-groom.jpg",
+      "bride": "assets/photos/w-bride.jpg",
       "galleryA": [
-          "assets/photos/ga1.jpg",
-          "assets/photos/ga2.jpg",
-          "assets/photos/ga3.jpg"
+          "assets/photos/w-ga1.jpg",
+          "assets/photos/w-ga2.jpg",
+          "assets/photos/w-ga3.jpg"
       ],
       "galleryB": [
-          "assets/photos/gb1.jpg",
-          "assets/photos/gb2.jpg",
-          "assets/photos/gb3.jpg",
-          "assets/photos/gb4.jpg",
-          "assets/photos/gb5.jpg",
-          "assets/photos/gb6.jpg",
-          "assets/photos/ga2.jpg",
-          "assets/photos/ga3.jpg"
+          "assets/photos/w-gb1.jpg",
+          "assets/photos/w-gb2.jpg",
+          "assets/photos/w-gb3.jpg",
+          "assets/photos/w-gb4.jpg",
+          "assets/photos/w-gb5.jpg",
+          "assets/photos/w-gb6.jpg",
+          "assets/photos/w-gb7.jpg",
+          "assets/photos/w-gb8.jpg"
       ],
-      "thanks": "assets/photos/thanks.jpg",
-      "saveA": "assets/photos/ga2.jpg",
-      "saveB": "assets/photos/ga3.jpg"
+      "thanks": "assets/photos/w-thanks.jpg",
+      "saveA": "assets/photos/w-save-r.jpg",
+      "saveB": "assets/photos/w-save-l.jpg"
   },
 
   // Font gốc của mẫu (font thương mại — cần bạn có file hợp lệ). Bỏ file vào assets/fonts/ rồi bỏ dấu // ở dòng tương ứng.
