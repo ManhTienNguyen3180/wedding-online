@@ -116,11 +116,10 @@ window.WEDDING = {
   },
 
   gift: {
-    role: "Cô dâu",
-    bank: "Vietcombank",
-    accountName: "Nguyễn Thanh Huyền",
-    accountNumber: "0123456789",
-    qr: "assets/img/qr.svg",
-    note: "Cảm ơn quý khách đã dành thời gian và tình cảm gửi lời chúc phúc đến chúng tôi!"
+    note: "Cảm ơn quý khách đã dành thời gian và tình cảm gửi lời chúc phúc đến chúng tôi!",
+    accounts: [
+      { role: "Chú rể", bank: "MB Bank", accountName: "Nguyễn Thanh Đạt", accountNumber: "82807968686", qr: "assets/img/qr-groom.png" },
+      { role: "Cô dâu", bank: "TPBank", accountName: "Nguyễn Thanh Huyền", accountNumber: "71751210287", qr: "assets/img/qr-bride.png" }
+    ]
   }
 };

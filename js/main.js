@@ -166,8 +166,22 @@
     tryPlayMusic();
     mBtn.addEventListener('click', function () {
       if (audio.paused) { userPaused = false; audio.play().catch(function () {}); }
-      else { userPaused = true; audio.pause(); }
+      else { userPaused = true; resumeOnShow = false; audio.pause(); }
     });
+    // Tắt tiếng khi trang bị ẩn (đóng trình duyệt trong Messenger/Zalo, chuyển tab, khoá màn hình); quay lại thì phát tiếp
+    var resumeOnShow = false;
+    function pauseForHide() { if (!audio.paused) { resumeOnShow = true; audio.pause(); } }
+    function resumeIfShown() {
+      if (!resumeOnShow || userPaused || document.hidden) return;
+      resumeOnShow = false;
+      var p = audio.play();
+      if (p && p.catch) p.catch(armAudioUnlock);
+    }
+    document.addEventListener('visibilitychange', function () { document.hidden ? pauseForHide() : resumeIfShown(); });
+    window.addEventListener('pagehide', pauseForHide);
+    window.addEventListener('pageshow', resumeIfShown);
+    document.addEventListener('freeze', pauseForHide);
+    document.addEventListener('resume', resumeIfShown);
   }
 
   /* ---------- open invitation ---------- */
@@ -288,8 +302,24 @@
 
   /* ---------- gift popup ---------- */
   var modal = $('#giftModal'), G = C.gift, lockEls = [$('#app'), $('#musicBtn')];
-  $('#giftQr').src = G.qr; $('#giftRole').textContent = G.role || ''; $('#giftName').textContent = G.accountName;
-  $('#giftBank').textContent = G.bank; $('#giftNum').textContent = G.accountNumber; $('#giftNote').textContent = G.note;
+  var accs = (G.accounts && G.accounts.length) ? G.accounts : [G], curAcc = 0, tabsEl = $('#giftTabs');
+  $('#giftNote').textContent = G.note;
+  function showAcc(i) {
+    curAcc = i; var a = accs[i];
+    $('#giftQr').src = (i === 0 && G.accounts && G.qr) ? G.qr : a.qr;   // G.qr: ảnh QR gán từ set-anh.html
+    $('#giftRole').textContent = a.role || ''; $('#giftName').textContent = a.accountName;
+    $('#giftBank').textContent = a.bank; $('#giftNum').textContent = a.accountNumber;
+    $$('.g-tab', tabsEl).forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  if (accs.length > 1) {
+    accs.forEach(function (a, i) {
+      var t = el('button', 'g-tab'); t.type = 'button'; t.setAttribute('role', 'tab'); t.textContent = a.role || ('Tài khoản ' + (i + 1));
+      t.addEventListener('click', function () { showAcc(i); });
+      tabsEl.appendChild(t);
+    });
+    tabsEl.hidden = false;
+  }
+  showAcc(0);
   function openGift() { modal.hidden = false; document.body.classList.add('modal-open'); lockEls.forEach(function (e) { e.inert = true; }); $('#giftClose').focus(); }
   function closeGift() { modal.hidden = true; document.body.classList.remove('modal-open'); lockEls.forEach(function (e) { e.inert = false; }); $('#giftBtn').focus(); }
   $('#giftBtn').addEventListener('click', openGift);
@@ -297,7 +327,7 @@
   modal.addEventListener('click', function (e) { if (e.target === modal) closeGift(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeGift(); });
   $('#giftCopy').addEventListener('click', function () {
-    var b = this, t = G.accountNumber, ok = function () { b.textContent = 'Đã sao chép ✓'; setTimeout(function () { b.textContent = 'Sao chép STK'; }, 1800); };
+    var b = this, t = accs[curAcc].accountNumber, ok = function () { b.textContent = 'Đã sao chép ✓'; setTimeout(function () { b.textContent = 'Sao chép STK'; }, 1800); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
     else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
   });
@@ -312,9 +342,7 @@
     C.images.galleryB.slice(0, gbImgs.length).forEach(function (src, i) {
       if (src && gbImgs[i] && gbImgs[i].src !== src) gbImgs[i].src = src;
     });
-    if (C.gift && C.gift.qr && $('#giftQr').src !== C.gift.qr) {
-      $('#giftQr').src = C.gift.qr;
-    }
+    if (C.gift && C.gift.qr) showAcc(curAcc);
   }
   if (window.WeddingPhotoStore) {
     window.WeddingPhotoStore.applyToConfig(C).then(function (changed) {
