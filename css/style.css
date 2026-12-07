@@ -220,7 +220,7 @@ body.locked .invite{opacity:0}
 .gb img{width:100%;height:100%;object-fit:cover}
 
 /* ============ 7. RSVP ============ */
-.s7{height:calc(var(--u)*458.2);overflow:visible}
+.s7{height:calc(var(--u)*420);overflow:visible}
 .rs-intro{top:calc(var(--u)*23.1);left:calc(var(--u)*22.5);width:calc(var(--u)*375);font-size:calc(var(--u)*14.24);text-align:center}
 .rs-form{top:calc(var(--u)*105.1);left:calc(var(--u)*33.4);width:calc(var(--u)*353.1);height:calc(var(--u)*278)}
 .rs-form input[type=text],.rs-form textarea,.rs-form select{display:block;width:100%;font:calc(var(--u)*12)/1.6 var(--lora);color:var(--c);background:transparent;

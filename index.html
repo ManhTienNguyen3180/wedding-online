@@ -217,7 +217,6 @@
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
       <button class="btn b-ok" type="submit" id="submitBtn">XÁC NHẬN</button>
     </form>
-    <button class="e rv btn b-gift" type="button" id="giftBtn">MỪNG CƯỚI</button>
     <div class="e thanks-card" id="thanksCard" tabindex="-1" role="status" hidden>
       <span>Cảm ơn quý khách!</span><p>Lời xác nhận đã được gửi tới cô dâu chú rể.</p>
     </div>
@@ -238,29 +237,6 @@
     <path id="musicMute" d="M16.5 9.5l5 5M21.5 9.5l-5 5" hidden/>
   </svg>
 </button>
-
-<div class="modal" id="giftModal" hidden>
-  <div class="gift" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
-    <button class="modal-x" id="giftClose" type="button" aria-label="Đóng">×</button>
-    <div class="g-top">
-      <img class="g-env" src="assets/flowers/envelope.webp" alt="" width="480" height="524">
-      <h3 id="giftTitle">Thank you!</h3>
-      <p id="giftNote"></p>
-    </div>
-    <div class="g-tabs" id="giftTabs" role="tablist" hidden></div>
-    <div class="g-body">
-      <img id="giftQr" alt="Mã QR chuyển khoản" width="200" height="200">
-      <div class="g-info">
-        <small id="giftRole"></small>
-        <b id="giftName"></b>
-        <i></i>
-        <span id="giftBank"></span>
-        <span id="giftNum"></span>
-        <button class="btn g-copy" id="giftCopy" type="button">Sao chép STK</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <audio id="bgm" loop preload="none"></audio>
 <script src="js/config.js"></script>

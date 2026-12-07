@@ -313,35 +313,4 @@
     return fetch(C.rsvp.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
   }
 
-  /* ---------- gift popup ---------- */
-  var modal = $('#giftModal'), G = C.gift, lockEls = [$('#app'), $('#musicBtn')];
-  var accs = (G.accounts && G.accounts.length) ? G.accounts : [G], curAcc = 0, tabsEl = $('#giftTabs');
-  $('#giftNote').textContent = G.note;
-  function showAcc(i) {
-    curAcc = i; var a = accs[i];
-    $('#giftQr').src = a.qr;
-    $('#giftRole').textContent = a.role || ''; $('#giftName').textContent = a.accountName;
-    $('#giftBank').textContent = a.bank; $('#giftNum').textContent = a.accountNumber;
-    $$('.g-tab', tabsEl).forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-  }
-  if (accs.length > 1) {
-    accs.forEach(function (a, i) {
-      var t = el('button', 'g-tab'); t.type = 'button'; t.setAttribute('role', 'tab'); t.textContent = a.role || ('Tài khoản ' + (i + 1));
-      t.addEventListener('click', function () { showAcc(i); });
-      tabsEl.appendChild(t);
-    });
-    tabsEl.hidden = false;
-  }
-  showAcc(0);
-  function openGift() { modal.hidden = false; document.body.classList.add('modal-open'); lockEls.forEach(function (e) { e.inert = true; }); $('#giftClose').focus(); }
-  function closeGift() { modal.hidden = true; document.body.classList.remove('modal-open'); lockEls.forEach(function (e) { e.inert = false; }); $('#giftBtn').focus(); }
-  $('#giftBtn').addEventListener('click', openGift);
-  $('#giftClose').addEventListener('click', closeGift);
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeGift(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeGift(); });
-  $('#giftCopy').addEventListener('click', function () {
-    var b = this, t = accs[curAcc].accountNumber, ok = function () { b.textContent = 'Đã sao chép ✓'; setTimeout(function () { b.textContent = 'Sao chép STK'; }, 1800); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () {});
-    else { var ta = el('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) ok(); } catch (_) {} ta.remove(); }
-  });
 })();
