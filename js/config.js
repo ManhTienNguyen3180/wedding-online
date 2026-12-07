@@ -9,15 +9,15 @@ window.WEDDING = {
   bride: { name: "Thanh Huyền", title: "Cô dâu", child: "Út Nữ" },
 
   // Ngày giờ tiệc (giờ Việt Nam). Định dạng: YYYY-MM-DD và HH:mm
-  date: "2026-12-20",
-  time: "09:30",
+  date: "2026-12-19",
+  time: "09:00",
   lunarText: "", // để trống = tự tính âm lịch từ ngày cưới (khuyến nghị). Điền tay nếu muốn ghi đè.
   eventTitle: "Bữa tiệc chung vui",   // ví dụ: Lễ thành hôn, Lễ vu quy
   eventWhen: "Được tổ chức vào lúc",
   venueLabel: "Tại", // hiện thành "TẠI TƯ GIA NHÀ GÁI"
-  venueName: "Hội trường chợ tứ nghi",
-  venueAddress: "An Khánh, Hải Phòng",
-  mapUrl: "https://maps.app.goo.gl/viAFyzMQJy92kt6U8",
+  venueName: "Tư gia nhà gái",
+  venueAddress: "Khối 5, Phường Hoàng Mai, Nghệ An",
+  mapUrl: "https://maps.app.goo.gl/FXFZ68sHVZf2i2VP7",
 
   // Trang đầu "Save our date" (phong bì + dấu sáp). Chữ cái trên dấu sáp lấy từ tên cô dâu chú rể.
   cover: {
@@ -44,11 +44,7 @@ window.WEDDING = {
   },
 
   // icon: popper | rings | toast | cloche
-  timeline: [
-    { icon: "popper", time: "08:00", text: "Đón khách" },
-    { icon: "rings",  time: "09:30", text: "Lễ cưới" },
-    { icon: "cloche", time: "10:00", text: "Đãi tiệc" }
-  ],
+  timeline: [], // để trống = ẩn dòng giờ giấc
 
 
   quote: {

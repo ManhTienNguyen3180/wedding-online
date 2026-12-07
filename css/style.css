@@ -125,6 +125,12 @@ body.locked .invite{opacity:0}
 .ev-btn{top:calc(var(--u)*(740 + var(--ch,0)));left:calc(var(--u)*104);width:calc(var(--u)*212);height:calc(var(--u)*40);text-align:center;background:var(--g);color:#fff;border-radius:999px;
   font:600 calc(var(--u)*17)/calc(var(--u)*40) var(--lora);text-transform:uppercase;text-decoration:none;box-shadow:0 calc(var(--u)*3) calc(var(--u)*9) rgba(70,85,50,.25);transition:filter .2s}
 .ev-btn:hover{filter:brightness(1.08)}
+/* không có timeline → kéo khối địa điểm lên 50 đơn vị */
+.no-tl .ev-venue{top:calc(var(--u)*(598 + var(--ch,0)))}
+.no-tl .ev-addr{top:calc(var(--u)*(628 + var(--ch,0)))}
+.no-tl .ev-btn{top:calc(var(--u)*(690 + var(--ch,0)))}
+.no-tl .s2{height:calc(var(--u)*(758 + var(--ch,0)))}
+.no-tl .f157{top:calc(var(--u)*(670 + var(--ch,0)))}
 
 /* ============ 3. OUR STORY (hai polaroid + dấu sáp, nền giấy) ============ */
 .s3{height:auto;padding:calc(var(--u)*18) calc(var(--u)*22) calc(var(--u)*6);color:var(--g)}

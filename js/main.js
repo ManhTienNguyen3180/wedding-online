@@ -94,6 +94,7 @@
 
   /* ---------- timeline ngang (chỉ chữ, đặt dưới Tức ngày) ---------- */
   var tlList = $('#tlList');
+  if (!C.timeline || !C.timeline.length) document.documentElement.classList.add('no-tl');
   if (tlList && Array.isArray(C.timeline)) {
     C.timeline.forEach(function (it) {
       var item = el('div', 'tl-h-item');
